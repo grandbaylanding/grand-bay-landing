@@ -3,18 +3,27 @@ document.addEventListener('DOMContentLoaded', function() {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
 
-  if (toggle && nav) {
-    toggle.addEventListener('click', function() {
-      nav.classList.toggle('nav-open');
-      toggle.textContent = nav.classList.contains('nav-open') ? '✕' : '☰';
-    });
+  if (!toggle || !nav) return;
 
-    // Close menu when a link is clicked
-    nav.querySelectorAll('a').forEach(function(link) {
-      link.addEventListener('click', function() {
-        nav.classList.remove('nav-open');
-        toggle.textContent = '☰';
-      });
-    });
+  nav.id = nav.id || 'site-navigation';
+  toggle.setAttribute('aria-controls', nav.id);
+
+  function setOpen(open) {
+    nav.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.textContent = open ? '✕' : '☰';
   }
+
+  setOpen(false);
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('nav-open')));
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('nav-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
 });
