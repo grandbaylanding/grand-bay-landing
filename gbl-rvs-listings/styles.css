@@ -659,19 +659,43 @@ p {
   line-height: 1;
 }
 
-/* ===== Mobile styles ===== */
-@media (max-width: 768px) {
+/* ===== Compact navigation ===== */
+@media (max-width: 960px) {
+  .header-inner {
+    gap: 0.375rem;
+  }
+
+  .header-inner .logo {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 0.375rem;
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+
+  .header-inner .logo-mark {
+    flex: 0 0 32px;
+    height: 32px;
+  }
   .nav {
     display: none;
   }
 
   .menu-toggle {
-    display: block;
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    min-height: 44px;
   }
 
   .header-cta {
     margin-left: auto;
-    margin-right: 0.5rem;
+  }
+
+  .header-cta .btn-primary {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    white-space: nowrap;
   }
 
   /* When menu is open */
@@ -680,6 +704,8 @@ p {
     flex-direction: column;
     position: absolute;
     top: 68px;
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
     left: 0;
     right: 0;
     background: var(--white);
